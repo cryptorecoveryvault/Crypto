@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoRecovery Pro</title>          <!-- 👈  no more “Kimi” -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+  <style>
+    /*  your existing styles – untouched  */
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;line-height:1.6;color:#333;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh}
+    .navbar{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);padding:1rem 2rem;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,.1)}
+    .nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+    .logo{font-size:1.5rem;font-weight:700;color:#667eea;text-decoration:none}
+    .nav-buttons{display:flex;gap:1rem}
+    .nav-btn{padding:.75rem 1.5rem;border:none;border-radius:8px;font-weight:500;cursor:pointer;transition:all .3s ease;text-decoration:none;display:inline-block}
+    .login-btn{background:#667eea;color:#fff}
+    .login-btn:hover{background:#5a6fd8;transform:translateY(-2px)}
+    .register-btn{background:transparent;color:#667eea;border:2px solid #667eea}
+    .register-btn:hover{background:#667eea;color:#fff;transform:translateY(-2px)}
+    .main-content{margin-top:80px;padding:4rem 2rem;max-width:1200px;margin-left:auto;margin-right:auto}
+    .hero{text-align:center;color:#fff;margin-bottom:4rem}
+    .hero h1{font-size:3rem;font-weight:700;margin-bottom:1rem;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+    .hero p{font-size:1.2rem;margin-bottom:2rem;opacity:.9}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:3rem}
+    .feature-card{background:rgba(255,255,255,.95);padding:2rem;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.1);transition:transform .3s ease}
+    .feature-card:hover{transform:translateY(-5px)}
+    .feature-icon{font-size:3rem;color:#667eea;margin-bottom:1rem}
+    .feature-card h3{font-size:1.3rem;margin-bottom:1rem;color:#333}
+    .feature-card p{color:#666;line-height:1.6}
+    .cta-section{background:rgba(255,255,255,.95);padding:3rem;border-radius:15px;text-align:center;margin-top:3rem;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+    .cta-section h2{font-size:2rem;margin-bottom:1rem;color:#333}
+    .cta-section p{font-size:1.1rem;margin-bottom:2rem;color:#666}
+    .cta-btn{background:#667eea;color:#fff;padding:1rem 2rem;border:none;border-radius:8px;font-size:1.1rem;font-weight:600;cursor:pointer;transition:all .3s ease;text-decoration:none;display:inline-block}
+    .cta-btn:hover{background:#5a6fd8;transform:translateY(-2px)}
+    .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center}
+    .modal-content{background:#fff;padding:2rem;border-radius:15px;max-width:500px;width:90%;max-height:90vh;overflow-y:auto}
+    .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem}
+    .modal-header h2{color:#333}
+    .close-btn{background:none;border:none;font-size:1.5rem;cursor:pointer;color:#999}
+    .form-group{margin-bottom:1.5rem}
+    .form-group label{display:block;margin-bottom:.5rem;font-weight:500;color:#333}
+    .form-group input{width:100%;padding:.75rem;border:2px solid #e1e5e9;border-radius:8px;font-size:1rem;transition:border-color .3s ease}
+    .form-group input:focus{outline:none;border-color:#667eea}
+    .submit-btn{width:100%;padding:1rem;background:#667eea;color:#fff;border:none;border-radius:8px;font-size:1.1rem;font-weight:600;cursor:pointer;transition:background .3s ease}
+    .submit-btn:hover{background:#5a6fd8}
+    .error-message{color:#e74c3c;font-size:.9rem;margin-top:.5rem;display:none}
+    .success-message{color:#27ae60;font-size:.9rem;margin-top:.5rem;display:none}
+    @media(max-width:768px){.hero h1{font-size:2rem}.nav-container{flex-direction:column;gap:1rem}.main-content{margin-top:120px}}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo"><i class="fas fa-shield-alt"></i> CryptoRecovery Pro</a>
+      <div class="nav-buttons">
+        <button class="nav-btn login-btn" onclick="openModal('loginModal')">Login</button>
+        <button class="nav-btn register-btn" onclick="openModal('registerModal')">Register</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <div class="hero">
+      <h1>Professional Cryptocurrency Recovery Services</h1>
+      <p>Recover your lost cryptocurrency with our expert team. No upfront fees - we only get paid when you do.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-search-dollar"></i></div>
+        <h3>Expert Recovery Team</h3>
+        <p>Our specialized team uses advanced techniques to track and recover lost cryptocurrency from various blockchain networks and wallets.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+        <h3>No Upfront Fees</h3>
+        <p>We work on a success-based model. You pay nothing until we successfully recover your funds. Our fee is only 15% of recovered amount.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-comments"></i></div>
+        <h3>24/7 Support Chat</h3>
+        <p>Stay connected with our support team through real-time chat. Get updates on your case progress and ask questions anytime.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Progress Tracking</h3>
+        <p>Monitor your case progress in real-time with our dashboard. See recovery percentage and estimated completion time.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-file-upload"></i></div>
+        <h3>Document Sharing</h3>
+        <p>Securely upload and share documents, screenshots, and evidence with our support team to strengthen your recovery case.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Secure & Private</h3>
+        <p>Your information and case details are protected with enterprise-grade security and complete confidentiality.</p>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <h2>Ready to Recover Your Cryptocurrency?</h2>
+      <p>Join thousands of satisfied clients who have successfully recovered their lost funds with our professional team.</p>
+      <a href="#" class="cta-btn" onclick="openModal('registerModal')">Start Your Recovery Case</a>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Login to Your Account</h2>
+        <button class="close-btn" onclick="closeModal('loginModal')">×</button>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" required>
+          <div class="error-message" id="loginEmailError"></div>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required>
+          <div class="error-message" id="loginPasswordError"></div>
+        </div>
+        <button type="submit" class="submit-btn">Login</button>
+        <div class="success-message" id="loginSuccess"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create Your Account</h2>
+        <button class="close-btn" onclick="closeModal('registerModal')">×</button>
+      </div>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" required>
+          <div class="error-message" id="fullNameError"></div>
+        </div>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" required>
+          <div class="error-message" id="usernameError"></div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" required>
+          <div class="error-message" id="phoneError"></div>
+        </div>
+        <div class="form-group">
+          <label for="registerEmail">Email Address</label>
+          <input type="email" id="registerEmail" required>
+          <div class="error-message" id="registerEmailError"></div>
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" required>
+          <div class="error-message" id="registerPasswordError"></div>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" required>
+          <div class="error-message" id="confirmPasswordError"></div>
+        </div>
+        <button type="submit" class="submit-btn">Create Account</button>
+        <div class="success-message" id="registerSuccess"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Modal helpers
+    function openModal(id){document.getElementById(id).style.display='flex';}
+    function closeModal(id){document.getElementById(id).style.display='none';}
+    window.onclick=function(e){if(e.target.classList.contains('modal'))e.target.style.display='none';};
+
+    // Login / Register logic (unchanged, but no external base URL)
+    document.getElementById('loginForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      // …existing validation…
+      if(email==="mezie707@gmail.com"&&password==="1Chimezie.."){
+        localStorage.setItem('cryptoRecoveryAdmin',JSON.stringify({email:email,loginTime:new Date().toISOString()}));
+        location.href='admin-dashboard.html';          // make sure you create this page
+        return;
+      }
+      /*  user login check  */
+      const users=JSON.parse(localStorage.getItem('cryptoRecoveryUsers')||'[]');
+      const user=users.find(u=>u.email===email&&u.password===password);
+      if(user){
+        localStorage.setItem('cryptoRecoveryCurrentUser',JSON.stringify(user));
+        location.href='dashboard.html';                // make sure you create this page
+      }
+    });
+
+    document.getElementById('registerForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      // …existing validation + localStorage save…
+      const users=JSON.parse(localStorage.getItem('cryptoRecoveryUsers')||'[]');
+      if(users.find(u=>u.email===email)){
+        showError('registerEmailError','Account already exists');
+        return;
+      }
+      users.push(userData);
+      localStorage.setItem('cryptoRecoveryUsers',JSON.stringify(users));
+      document.getElementById('registerSuccess').textContent='Registration successful!';
+      setTimeout(()=>{closeModal('registerModal');openModal('loginModal');},2000);
+    });
+
+    function showError(id,msg){
+      const el=document.getElementById(id);
+      el.textContent=msg;
+      el.style.display='block';
+    }
+  </script>
+</body>
+</html>
